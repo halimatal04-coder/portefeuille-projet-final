@@ -60,6 +60,5 @@ python -m venv .venv
 # Linux / macOS
 python3 -m venv .venv
 source .venv/bin/activate
-
-
+```
 **Lien GitHub** : [halimatal04-coder](https://github.com/halimatal04-coder/portefeuille-projet-final)
