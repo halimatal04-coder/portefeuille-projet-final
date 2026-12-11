@@ -104,4 +104,26 @@ def get_account_statement_html(
     request: Request,
     current_user=Depends(get_current_user),
 ):
-    ...
+    account = get_account_by_id(account_id)
+    if account is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Account not found",
+        )
+    if account.user_id != current_user.user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only view statements for your own accounts",
+        )
+
+    transactions = []  # ou ta fonction de récupération des transactions du compte
+
+    return templates.TemplateResponse(
+        request=request,
+        name="releve.html",
+        context={
+            "request": request,
+            "account": account,
+            "transactions": transactions,
+        },
+    )
