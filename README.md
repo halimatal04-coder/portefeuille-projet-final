@@ -50,7 +50,7 @@
 ### 1. Cloner le projet et activer l'environnement virtuel
 
 ```bash
-git clone [https://github.com/halimatal04-coder/portefeuille-projet-final.git](https://github.com/halimatal04-coder/portefeuille-projet-final.git)
+git clone https://github.com/halimatal04-coder/portefeuille-projet-final.git
 cd portefeuille-projet-final
 
 # Windows (PowerShell)
