@@ -61,4 +61,22 @@ python -m venv .venv
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+
+## Extension E1 — Historique filtré par période et export CSV
+
+Cette extension permet d'exporter l'historique des transactions d'un compte utilisateur au format **CSV** (séparateur `;`, encodage UTF-8), avec un filtrage optionnel par période.
+
+### Endpoint
+- **Route :** `GET /accounts/{account_id}/export-csv`
+- **Authentification :** requiert un utilisateur authentifié (`get_current_user`) et vérifie que le compte `{account_id}` appartient bien à l'utilisateur connecté (`404` si inexistant, `403` si non autorisé).
+- **Paramètres de requête (optionnels) :**
+  - `start_date` : date ou date/heure de début (format ISO, ex. `2026-12-01` ou `2026-12-01T00:00:00`).
+  - `end_date` : date ou date/heure de fin (format ISO, ex. `2026-12-11` ; si seule la date `AAAA-MM-JJ` est fournie, la fin de journée est prise en compte jusqu'à `23:59:59.999999`).
+
+### Exemple d'appel
+```http
+GET /accounts/1/export-csv?start_date=2026-12-01&end_date=2026-12-11
+Authorization: Bearer <votre_token>
+
+
 Lien GitHub : [[halimatal04-coder]](https://github.com/halimatal04-coder/portefeuille-projet-final)

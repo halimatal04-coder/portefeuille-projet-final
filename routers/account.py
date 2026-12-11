@@ -1,4 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Optional
+from fastapi.responses import Response
+from services.extension import export_account_transactions_csv
 from models.account import AccountCreate
 from models.custom import CustomUser
 from repositories.account import (
@@ -58,3 +61,34 @@ def remove_user_account(account_id: int, current_user: CustomUser = Depends(get_
     return {"message": "Account delete successfully", "data": None}
     
 
+
+@router.get("/{account_id}/export-csv")
+def export_transactions_csv_endpoint(
+    account_id: int,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    current_user: CustomUser = Depends(get_current_user),
+):
+    account = get_account_by_id(account_id)
+    if account is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Account not found",
+        )
+    if account.user_id != current_user.user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only export transactions for your own accounts",
+        )
+
+    csv_content = export_account_transactions_csv(
+        account_id=account_id,
+        start_date=start_date,
+        end_date=end_date,
+    )
+    filename = f"transactions_account_{account_id}.csv"
+    return Response(
+        content=csv_content,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
