@@ -1,101 +1,64 @@
 # 💳 Wallet - Service de gestion de portefeuille numérique
 
-> Projet Python réalisé dans le cadre de la formation Python pour les débutants
+> Projet Python réalisé dans le cadre de la formation Python pour les débutants.  
+> Mise en pratique des notions de développement backend, de structuration d'API et de gestion de données avec Python.
 
-> Le but de ce projet est de mettre en pratique les éléments acquis tout au long du cours de développement avec le langage de programmation Python.
-
-### 📚 Formateur: Arnaud ADJIMON F.
-
-### 🏛️ Organisme: QAVAA INNOVATE
-
-## 💡Contexte du Projet
-
-**Wallet project** est une API REST qui offre et simule les services d'un portefeuille numérique. Elle nous permet de créer un compte client, de lui ouvrir un compte bancaire numérique (soit courant ou épargne) et de gérer son portefeuille numérique (faire un dépôt ou un retrait, réaliser des transactions dont des virements entre plusieurs comptes).
+- **Formateur :** Arnaud ADJIMON F.
+- **Présentatrice :** ALLI Halimat Adedoyin
+- **Organisme :** QAVAA INNOVATE
+- **Lien GitHub :** `https://github.com/halimatal04-coder/portefeuille-projet-final`
 
 ---
 
-## 🛠 Stack Technique
+## 💡 Contexte du projet
 
-* **Backend :** Python, FastAPI.
-* **Base de données :** SQLite (Fichier local).
-* **Authentification :** JWT (Access & Refresh Tokens), Bcrypt (Hashage mots de passe).
-* **Outils :** httpx2 pour l'appel aux services externes de conversion de devise
+**Wallet project** est une API REST qui simule les services d'un portefeuille numérique : création d'un compte client, ouverture d'un compte bancaire numérique (`Courant` ou `Épargne`) et gestion du portefeuille (dépôts, retraits, transactions et virements entre comptes).
 
 ---
 
-## 🚀 Fonctionnalités Clés
+## 🛠 Stack technique
 
-### 1. Authentification Sécurisée
-* **Connexion client :** Validation des champs et mots de passe (min 6 caractères).
-* **Sécurité Backend :** Les mots de passe sont hashés avec `bcrypt` avant stockage SQL.
-
-### 2. Gestion des Comptes clients et bancaires (CRUD)
-* **Création :** Ouverture d'un compte client et d'un compte numérique 'Courant' ou 'Epargne'.
-* **Lecture :**
-    * **Liste :** Récupérer la liste de tous mes comptes.
-    * **Détail :** Consulter les informations d'un compte (client et bancaire).
-* **Mise à jour :** Modifier les informations de mon compte client.
-* **Suppression :** Suppression d'un compte.
+- **Backend :** Python, FastAPI
+- **Base de données :** SQLite (fichier local)
+- **Authentification :** JWT (Access & Refresh Tokens), `bcrypt` (hashage des mots de passe)
+- **Outils :** client HTTP (`httpx`) pour les appels aux services externes de conversion de devises
 
 ---
 
-## ✅ Recommandations
+## 🚀 Fonctionnalités clés
 
-Ce projet constitue la base sur laquelle vous devez appuyer pour développer les fonctionnalités qui vous sont demandés. Vous devez donc le clonez, le parcourir, améliorer le code et gérer les exceptions si besoin.
+### 1. Authentification sécurisée
+- **Connexion et sécurité client :** validation des champs et mots de passe hashés avec `bcrypt` avant stockage.
+- **Jetons d'accès :** authentification via JWT (Access & Refresh Tokens).
+
+### 2. Gestion des comptes clients et bancaires (CRUD)
+- **Création :** ouverture d'un compte client et d'un compte numérique (`Courant` ou `Épargne`).
+- **Lecture :** récupération de la liste des comptes et consultation détaillée d'un compte (client et bancaire).
+- **Mise à jour :** modification des informations du compte client.
+- **Suppression :** suppression d'un compte.
+
+### 3. Opérations et transactions
+- Gestion des mouvements sur le portefeuille (dépôts, retraits, virements entre comptes et conversion de devises).
 
 ---
 
-## ⚙️ Installation et gestion des dépendances
+## ⚙️ Installation, configuration et démarrage
 
-### Pré-requis
-* Python 3.13.1 ou plus
+### Prérequis
+- Python 3.13.1 ou supérieur
 
-* Installation des dépendances
+### 1. Cloner le projet et activer l'environnement virtuel
 
 ```bash
-# Pointer sur le repertoire du projet
-cd wallet-project
+git clone [https://github.com/halimatal04-coder/portefeuille-projet-final.git](https://github.com/halimatal04-coder/portefeuille-projet-final.git)
+cd portefeuille-projet-final
 
-# Créer et activer l'environnement virtuel
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-# Windows
-python -m venv env
-cd env/Scripts
-activate.bat
+# Linux / macOS
+python3 -m venv .venv
+source .venv/bin/activate
 
-# Revenir au répertoire projet
-cd ../..
-
-# Linux
-python3 -m venv env
-source env/bin/activate
-
-# Installation des dépendances
-pip install -r requirements.txt
-```
-
-### 1. Démarrer le Backend (API)
-
-```bash
-# Lancer le serveur qui tourne par défaut sur le port 8000
-uv run fastapi dev
-```
-
-### 2. Consulter la documentation du projet
-Ouvrez l'url de connexion qui s'affiche dans votre terminal:
- 
-* Pour accéder au Swagger : `http://127.0.0.1:8000/docs`
-* Pour voir les modèles : `http://127.0.0.1:8000/redoc`
-
-
-### 3. Lancer l'Application Mobile
-
-* Créer le fichier .env
-
-* Copier les variables d'environnements du fichier .env.sample et placez dans le nouveau fichier .env
-
-* Mettez à jour la `SECRET_KEY`. Vous pouvez également définir des valeurs pour `OVERDRAFT_LIMIT` et `INTEREST_RATE`
-
-**NB :** `OVERDRAFT_LIMIT` représente la valeur fixe ou la limite de découvert pou un compte courant. `INTEREST_RATE` représente le taux d'intérêt qui sera utilisé pour le calcul des bénéfices à reverser sur le compte épargne. Ces données sont de type `float`
-
-### Lien GitHub : [arnaud2210 github](https://github.com/arnaud2210/wallet-project)
+Lien GitHub : [halimatal04-coder](https://github.com/halimatal04-coder/portefeuille-projet-final.git)
