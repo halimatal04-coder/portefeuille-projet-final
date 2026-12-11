@@ -59,4 +59,4 @@ def export_account_transactions_csv(
                 pass
         writer.writerow([row[col] for col in columns])
 
-    return output.getvalue()
+    return "\ufeff" + output.getvalue()
