@@ -77,6 +77,6 @@ Cette extension permet d'exporter l'historique des transactions d'un compte util
 ```http
 GET /accounts/1/export-csv?start_date=2026-12-01&end_date=2026-12-11
 Authorization: Bearer <votre_token>
-
+```
 
 Lien GitHub : [[halimatal04-coder]](https://github.com/halimatal04-coder/portefeuille-projet-final)
