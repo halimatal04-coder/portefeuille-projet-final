@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Relevé de compte #{{ account.account_id if account.account_id is defined else account.id }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    th { background-color: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <h1>Relevé de compte</h1>
+  <p><strong>Compte :</strong> {{ account.account_id if account.account_id is defined else account.id }}</p>
+  <p><strong>Solde actuel :</strong> {{ account.balance }} {{ account.currency if account.currency is defined else "" }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Montant</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td>{{ tx.transaction_id if tx.transaction_id is defined else tx.id }}</td>
+        <td>{{ tx.transaction_type }}</td>
+        <td>{{ tx.amount }}</td>
+        <td>{{ tx.created_at }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">Aucune transaction enregistrée pour ce compte.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,4 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+templates = Jinja2Templates(directory="templates")
+
 from typing import Optional
 from fastapi.responses import Response
 from services.extension import export_account_transactions_csv
@@ -92,3 +97,11 @@ def export_transactions_csv_endpoint(
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+@router.get("/{account_id}/releve", response_class=HTMLResponse)
+def get_account_statement_html(
+    account_id: int,
+    request: Request,
+    current_user=Depends(get_current_user),
+):
+    ...
